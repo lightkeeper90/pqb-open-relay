@@ -1,0 +1,38 @@
+[
+ {
+  "puzzle_bits": 3,
+  "runs": 30,
+  "owner_mean_tries": 21.7,
+  "owner_expected": 24,
+  "redirector_mean_tries": 399.8,
+  "redirector_expected": 512,
+  "redirector_successes": 30
+ },
+ {
+  "puzzle_bits": 4,
+  "runs": 30,
+  "owner_mean_tries": 47.6,
+  "owner_expected": 48,
+  "redirector_mean_tries": 4189.0,
+  "redirector_expected": 4096,
+  "redirector_successes": 30
+ },
+ {
+  "puzzle_bits": 5,
+  "runs": 30,
+  "owner_mean_tries": 95.9,
+  "owner_expected": 96,
+  "redirector_mean_tries": 33294.7,
+  "redirector_expected": 32768,
+  "redirector_successes": 30
+ },
+ {
+  "puzzle_bits": 6,
+  "runs": 30,
+  "owner_mean_tries": 162.0,
+  "owner_expected": 192,
+  "redirector_mean_tries": 256651.2,
+  "redirector_expected": 262144,
+  "redirector_successes": 30
+ }
+]

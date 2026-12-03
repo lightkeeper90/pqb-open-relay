@@ -1,0 +1,44 @@
+[
+ {
+  "opt_in_percent": 1.0,
+  "nodes": 2000,
+  "trials": 30,
+  "random_mean_reach_percent": 1.6,
+  "preferential_mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 2.0,
+  "nodes": 2000,
+  "trials": 30,
+  "random_mean_reach_percent": 1.1,
+  "preferential_mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 5.0,
+  "nodes": 2000,
+  "trials": 30,
+  "random_mean_reach_percent": 2.1,
+  "preferential_mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 10.0,
+  "nodes": 2000,
+  "trials": 30,
+  "random_mean_reach_percent": 32.1,
+  "preferential_mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 20.0,
+  "nodes": 2000,
+  "trials": 30,
+  "random_mean_reach_percent": 83.5,
+  "preferential_mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 30.0,
+  "nodes": 2000,
+  "trials": 30,
+  "random_mean_reach_percent": 96.1,
+  "preferential_mean_reach_percent": 100.0
+ }
+]

@@ -1,0 +1,107 @@
+[
+ {
+  "opt_in_percent": 2.0,
+  "reserved_slots": 0,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 1.4
+ },
+ {
+  "opt_in_percent": 2.0,
+  "reserved_slots": 1,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 97.4
+ },
+ {
+  "opt_in_percent": 2.0,
+  "reserved_slots": 2,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 2.0,
+  "reserved_slots": 3,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 2.0,
+  "reserved_slots": 4,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 5.0,
+  "reserved_slots": 0,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 1.8
+ },
+ {
+  "opt_in_percent": 5.0,
+  "reserved_slots": 1,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 5.0,
+  "reserved_slots": 2,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 5.0,
+  "reserved_slots": 3,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 5.0,
+  "reserved_slots": 4,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 10.0,
+  "reserved_slots": 0,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 30.4
+ },
+ {
+  "opt_in_percent": 10.0,
+  "reserved_slots": 1,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 10.0,
+  "reserved_slots": 2,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 10.0,
+  "reserved_slots": 3,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ },
+ {
+  "opt_in_percent": 10.0,
+  "reserved_slots": 4,
+  "nodes": 2000,
+  "trials": 30,
+  "mean_reach_percent": 100.0
+ }
+]

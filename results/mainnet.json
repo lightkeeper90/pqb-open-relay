@@ -1,0 +1,113 @@
+{
+ "lock": {
+  "txid": "7bad128d9968b6256977061ea896b838fd2564a51d1dd6ecc9c95bc4c0d66788",
+  "kind": "pqb-lock",
+  "size": 4867,
+  "vsize": 4786,
+  "weight": 19141,
+  "rules": [
+   [
+    "exactly one PQB output",
+    true,
+    "1"
+   ],
+   [
+    "PQB output above the dust floor",
+    true,
+    "17730 sats, floor 14565"
+   ]
+  ],
+  "output_legacy_sigops": 45,
+  "output_counted_opcodes": 199,
+  "free_form_bytes": 3080,
+  "passes": true
+ },
+ "spend": {
+  "txid": "0b2b0ea10d58adf4e35e6010ad345d53ff0c40b75ef0c9b5d6082223b1611757",
+  "kind": "pqb-spend",
+  "size": 1508,
+  "vsize": 1508,
+  "weight": 6032,
+  "rules": [
+   [
+    "exactly one input",
+    true,
+    "1"
+   ],
+   [
+    "exactly one output",
+    true,
+    "1"
+   ],
+   [
+    "no PQB output created by the spend",
+    true,
+    ""
+   ],
+   [
+    "unlock data is pushes only",
+    true,
+    ""
+   ],
+   [
+    "unlock data within the standard 1,650 bytes",
+    true,
+    "1424 bytes"
+   ],
+   [
+    "62 unlock items",
+    true,
+    "62"
+   ],
+   [
+    "no unlock item longer than 72 bytes",
+    true,
+    "longest 72"
+   ],
+   [
+    "fee rate at least 1 sat/vB",
+    true,
+    "3.145 sat/vB"
+   ]
+  ],
+  "fee_sats": 4743,
+  "feerate_sat_per_vb": 3.145,
+  "passes": true
+ },
+ "lock_script_bytes": 4696,
+ "lock_script_rules": [
+  [
+   "size is 4,696 bytes",
+   true,
+   "4696 bytes"
+  ],
+  [
+   "script parses",
+   true,
+   "517 tokens"
+  ],
+  [
+   "matches the lock grammar",
+   true,
+   ""
+  ],
+  [
+   "109 dummy signatures, numbered 1..109 in order",
+   true,
+   "109 found"
+  ],
+  [
+   "counted opcodes within the consensus limit of 201",
+   true,
+   "199"
+  ],
+  [
+   "skeleton hash equals the pinned v1 skeleton",
+   true,
+   "f298beb86ad45a0c\u2026"
+  ]
+ ],
+ "lock_output_bytes_share_of_tx": 0.965,
+ "skeleton_sha256": "f298beb86ad45a0c210e52a93bd1cf45d145899af88d8909f06840a60024d99b",
+ "unlock_bytes": 1424
+}
