@@ -1,4 +1,4 @@
-<a href="https://pqb-open-relay.netlify.app"><img src="docs/img/banner.png" alt="PQB Open Relay: six figures drawn from the repository's own result files" width="100%"></a>
+<a href="https://pqbhash.tech"><img src="docs/img/banner.png" alt="PQB Open Relay: six figures drawn from the repository's own result files" width="100%"></a>
 
 # PQB Open Relay
 
@@ -6,7 +6,7 @@
 
 ![status](https://img.shields.io/badge/status-draft-f7931a) ![consensus change](https://img.shields.io/badge/consensus_change-none-0b0b0b) ![tests](https://img.shields.io/badge/tests-31_of_31-f7931a) ![python](https://img.shields.io/badge/python-standard_library_only-0b0b0b) ![licence](https://img.shields.io/badge/licence-MIT-f7931a)
 
-**Live page: https://pqb-open-relay.netlify.app** · [The proposal](PROPOSAL.md) · [What it does not do](LIMITS.md)
+**Live page: https://pqbhash.tech** · [The proposal](PROPOSAL.md) · [What it does not do](LIMITS.md)
 
 > [!WARNING]
 > **Status: concept.** A written proposal plus a small checker and two models. There is no node patch. Nothing here has been run on the Bitcoin network, and it has not been posted to any Bitcoin development forum.
@@ -141,11 +141,11 @@ then open http://localhost:5820. `site/index.html` also opens straight from disk
 
 <table>
 <tr>
-<td width="68%"><a href="https://pqb-open-relay.netlify.app/#/tx"><img src="docs/img/page-transactions.png" alt="The transactions page"></a></td>
-<td width="32%"><a href="https://pqb-open-relay.netlify.app"><img src="docs/img/phone-home.png" alt="The home page on a phone"></a></td>
+<td width="68%"><a href="https://pqbhash.tech/#/tx"><img src="docs/img/page-transactions.png" alt="The transactions page"></a></td>
+<td width="32%"><a href="https://pqbhash.tech"><img src="docs/img/phone-home.png" alt="The home page on a phone"></a></td>
 </tr>
 <tr>
-<td colspan="2"><a href="https://pqb-open-relay.netlify.app/#/models"><img src="docs/img/page-models.png" alt="The models page"></a></td>
+<td colspan="2"><a href="https://pqbhash.tech/#/models"><img src="docs/img/page-models.png" alt="The models page"></a></td>
 </tr>
 </table>
 
