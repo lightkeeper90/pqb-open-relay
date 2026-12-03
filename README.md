@@ -4,7 +4,7 @@
 
 **A draft proposal: let any node pass along, and any miner include, PQB post-quantum Bitcoin transactions.**
 
-![status](https://img.shields.io/badge/status-draft-f7931a) ![consensus change](https://img.shields.io/badge/consensus_change-none-0b0b0b) ![tests](https://img.shields.io/badge/tests-31_of_31-f7931a) ![python](https://img.shields.io/badge/python-standard_library_only-0b0b0b) ![licence](https://img.shields.io/badge/licence-MIT-f7931a)
+![status](https://img.shields.io/badge/status-draft-f7931a) ![consensus change](https://img.shields.io/badge/consensus_change-none-0b0b0b) ![tests](https://img.shields.io/badge/tests-34_of_34-f7931a) ![python](https://img.shields.io/badge/python-standard_library_only-0b0b0b) ![licence](https://img.shields.io/badge/licence-MIT-f7931a)
 
 **Live page: https://pqbhash.tech** · [The proposal](PROPOSAL.md) · [What it does not do](LIMITS.md)
 
@@ -98,7 +98,7 @@ The raw bytes of the two mainnet PQB transactions are in `vectors/`. The checker
 
 <img src="docs/img/checker.png" alt="The checker's output on the mainnet spend: every rule passes" width="100%">
 
-<img src="docs/img/tiles.png" alt="4,696 bytes in the lock; 199 of 201 opcodes; 4 relay rules broken; 31 of 31 tests pass; the proposal is a draft" width="100%">
+<img src="docs/img/tiles.png" alt="4,696 bytes in the lock; 199 of 201 opcodes; 4 relay rules broken; 34 of 34 tests pass; the proposal is a draft" width="100%">
 
 | | Lock | Spend |
 |---|---|---|
@@ -183,7 +183,7 @@ The real puzzles are about 45.4 bits each (Cited). The toy replaces the real puz
 | `pqbrelay/toy.py` | A toy lock and spend at small sizes. |
 | `pqbrelay/netsim.py` | A model of how far an opt-in transaction travels. |
 | `vectors/` | The raw bytes of the two mainnet PQB transactions. |
-| `tests/` | 31 tests, including look-alike scripts that must be refused. |
+| `tests/` | 34 tests, including look-alike scripts that must be refused. |
 | `verify.py` | Re-runs everything and compares with `results/`. |
 | `docs/core-patch-sketch.md` | Where a node patch would go. A sketch, never compiled. |
 | `site/` | The project page. Plain files, no build tool. Every number on it is read from `site/data/data.js`. |

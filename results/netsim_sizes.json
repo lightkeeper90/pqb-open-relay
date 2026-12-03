@@ -1,0 +1,46 @@
+[
+ {
+  "nodes": 500,
+  "opt_in_percent": 10.0,
+  "trials": 20,
+  "random_reach_mean": 43.3,
+  "random_hops_mean": 3.78,
+  "random_hops_max": 13,
+  "reserved_reach_mean": 100.0,
+  "reserved_hops_mean": 2.55,
+  "reserved_hops_max": 5
+ },
+ {
+  "nodes": 1000,
+  "opt_in_percent": 10.0,
+  "trials": 20,
+  "random_reach_mean": 41.2,
+  "random_hops_mean": 4.43,
+  "random_hops_max": 19,
+  "reserved_reach_mean": 100.0,
+  "reserved_hops_mean": 3.0,
+  "reserved_hops_max": 5
+ },
+ {
+  "nodes": 2000,
+  "opt_in_percent": 10.0,
+  "trials": 20,
+  "random_reach_mean": 43.8,
+  "random_hops_mean": 5.68,
+  "random_hops_max": 25,
+  "reserved_reach_mean": 100.0,
+  "reserved_hops_mean": 3.45,
+  "reserved_hops_max": 6
+ },
+ {
+  "nodes": 4000,
+  "opt_in_percent": 10.0,
+  "trials": 20,
+  "random_reach_mean": 30.6,
+  "random_hops_mean": 5.11,
+  "random_hops_max": 27,
+  "reserved_reach_mean": 100.0,
+  "reserved_hops_mean": 3.77,
+  "reserved_hops_max": 6
+ }
+]

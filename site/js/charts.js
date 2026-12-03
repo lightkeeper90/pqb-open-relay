@@ -88,6 +88,14 @@
         series: Object.entries(byShare).sort((a, b) => a[0] - b[0]).map(([share, pts]) => ({ name: share.replace(/\.0$/, '') + '% opted in', pts })) },
       bytes: { title: 'Locking script: bytes by part', xlabel: `part of the ${D.lock.script_bytes.toLocaleString('en-US')}-byte script`, ylabel: 'bytes', bars: D.lock.parts.map((p) => [short[p.name], p.bytes]) },
       opcodes: { title: 'Counted opcodes by part', xlabel: `part (${D.lock.opcodes} of 201 allowed)`, ylabel: 'opcodes', bars: D.lock.parts.map((p) => [short[p.name], p.opcodes]) },
+      census: { title: 'Most used opcodes in the lock', xlabel: 'opcode (pushes left out)', ylabel: 'times used',
+        bars: D.lock.census.filter(([w]) => !/^P\d+$/.test(w) && !/^\d+$/.test(w)).slice(0, 6).map(([w, n]) => [({ EQUALVERIFY: 'EQVERIFY', RIPEMD160: 'RMD160' })[w] || w, n]) },
+      ratio: { title: 'Redirector tries per owner try', xlabel: 'puzzle size (bits), toy model', ylabel: 'ratio', logy: true, legend: 'tl', xticks: D.toy_detail.map((r) => r.puzzle_bits),
+        series: [{ name: 'measured', pts: D.toy_detail.map((r) => [r.puzzle_bits, r.ratio_measured]) }, { name: '2³ᵏ / 3·2ᵏ', pts: D.toy_detail.map((r) => [r.puzzle_bits, r.ratio_expected]) }] },
+      hops: { title: 'Hops to reach an opted-in node', xlabel: 'nodes opted in (%)', ylabel: 'mean hops', ymin: 0, legend: 'tr',
+        series: [{ name: '2 reserved slots', pts: D.net_detail.map((r) => [r.opt_in_percent, r.reserved_hops_mean]) }, { name: 'random peering', pts: D.net_detail.map((r) => [r.opt_in_percent, r.random_hops_mean]) }] },
+      include: { title: 'Chance a spend is mined within n blocks', xlabel: 'blocks waited', ylabel: 'chance (%)', ymin: 0, ymax: 100, legend: 'br', xticks: [0, 12, 24, 36, 48, 60, 72],
+        series: D.calc.inclusion.filter((r) => [25, 10, 5].includes(r.share_percent)).sort((a, b) => b.share_percent - a.share_percent).map((r) => ({ name: r.share_percent + '% of hashrate opted in', pts: r.curve })) },
       unlock: { title: `Unlock data: ${D.spend.unlock_sizes.reduce((a, b) => a + b[1], 0)} items by size`, xlabel: 'item size (bytes); "n" is a small number', ylabel: 'items', bars: D.spend.unlock_sizes.map(([k, v]) => [k === 0 ? 'n' : String(k), v]) },
     };
   }

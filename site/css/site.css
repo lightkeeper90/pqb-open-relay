@@ -189,3 +189,14 @@ table.claims td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
   #foot-r{text-align:left}
   .strip .txt{font-size:11px}
 }
+
+/* ---- long pages: sub-headings, steps, hex cells ---- */
+h3.sub{font-size:17px;margin:28px 0 6px}
+ol.steps{font-size:13.5px;line-height:1.6;color:var(--ink2);max-width:52em;padding-left:1.5em;margin:8px 0 14px}
+ol.steps li{margin:0 0 4px}
+ol.steps b{color:var(--ink);font-weight:600}
+table.claims code{font:400 11.5px/1.6 var(--mono)}
+table.claims .yes{font:600 10px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+table.claims .no{font:600 10px/1.9 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+.small sup,.claims sup{font-size:.72em;line-height:0}
+.cap+table.claims{margin-top:18px}

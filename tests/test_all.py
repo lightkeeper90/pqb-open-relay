@@ -208,6 +208,26 @@ class NetSim(unittest.TestCase):
         for row in netsim.measure(n_nodes=300, fractions=(0.05, 0.3), trials=5):
             self.assertGreaterEqual(row["preferential_mean_reach_percent"], row["random_mean_reach_percent"])
 
+    def test_spread_agrees_with_reach(self):
+        a = netsim.reach(300, 0.2, 2, netsim.Stream("same-seed"))
+        b = netsim.spread(300, 0.2, 2, netsim.Stream("same-seed"))
+        self.assertEqual(a, b["reach"])
+        self.assertGreaterEqual(b["hops_max"], b["hops_mean"])
+
+    def test_reserved_slots_give_every_node_two_neighbours(self):
+        for row in netsim.measure_detail(n_nodes=300, fractions=(0.05, 0.3), trials=5):
+            self.assertGreaterEqual(row["reserved_neighbours"], 2)
+            self.assertEqual(row["reserved_reach_min"], 100.0)
+
+
+class ToyDetail(unittest.TestCase):
+    def test_stages_add_up_to_the_owner_total(self):
+        summary = toy.measure(bits_list=(3,), runs=6)[0]
+        detail = toy.measure_detail(bits_list=(3,), runs=6)[0]
+        self.assertAlmostEqual(sum(detail["stage_mean_tries"]), summary["owner_mean_tries"], delta=0.2)
+        self.assertLessEqual(detail["owner_min"], detail["owner_median"])
+        self.assertLessEqual(detail["owner_median"], detail["owner_max"])
+
 
 if __name__ == "__main__":
     unittest.main()

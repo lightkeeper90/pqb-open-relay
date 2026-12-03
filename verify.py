@@ -44,7 +44,7 @@ def main(argv):
     write = "--write" in argv
     lines, ok_all = [], True
 
-    print("1/5 unit tests")
+    print("1/8 unit tests")
     suite = unittest.defaultTestLoader.discover(os.path.join(ROOT, "tests"))
     result = unittest.TextTestRunner(verbosity=0).run(suite)
     tests_ok = result.wasSuccessful()
@@ -52,10 +52,13 @@ def main(argv):
     lines.append(f"| Unit tests | {result.testsRun} run, {len(result.failures) + len(result.errors)} failed |"
                  f" {'pass' if tests_ok else 'FAIL'} |")
 
-    runs = [("mainnet", "2/5 the two mainnet transactions", mainnet),
-            ("toy", "3/5 toy lock and spend (the slow one)", toy.measure),
-            ("netsim", "4/5 relay reach model", netsim.measure),
-            ("netsim_slots", "5/5 relay reach by reserved slots", netsim.measure_slots)]
+    runs = [("mainnet", "2/8 the two mainnet transactions", mainnet),
+            ("toy", "3/8 toy lock and spend (the slow one)", toy.measure),
+            ("toy_detail", "4/8 toy lock and spend, per stage and spread", toy.measure_detail),
+            ("netsim", "5/8 relay reach model", netsim.measure),
+            ("netsim_slots", "6/8 relay reach by reserved slots", netsim.measure_slots),
+            ("netsim_detail", "7/8 relay hops, spread and neighbours", netsim.measure_detail),
+            ("netsim_sizes", "8/8 relay reach by network size", netsim.measure_sizes)]
     for name, label, fn in runs:
         print(label)
         fresh = json.loads(json.dumps(fn()))          # normalise tuples to lists

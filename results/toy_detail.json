@@ -1,0 +1,74 @@
+[
+ {
+  "puzzle_bits": 3,
+  "runs": 30,
+  "stage_expected": 8,
+  "stage_mean_tries": [
+   8.6,
+   7.5,
+   5.6
+  ],
+  "owner_min": 7,
+  "owner_median": 19.0,
+  "owner_max": 75,
+  "redirector_min": 18,
+  "redirector_median": 222.0,
+  "redirector_max": 2271,
+  "ratio_measured": 18.4,
+  "ratio_expected": 21.3
+ },
+ {
+  "puzzle_bits": 4,
+  "runs": 30,
+  "stage_expected": 16,
+  "stage_mean_tries": [
+   17.4,
+   15.5,
+   14.6
+  ],
+  "owner_min": 7,
+  "owner_median": 40.5,
+  "owner_max": 144,
+  "redirector_min": 101,
+  "redirector_median": 2137.0,
+  "redirector_max": 29887,
+  "ratio_measured": 88.1,
+  "ratio_expected": 85.3
+ },
+ {
+  "puzzle_bits": 5,
+  "runs": 30,
+  "stage_expected": 32,
+  "stage_mean_tries": [
+   30.3,
+   35.7,
+   29.9
+  ],
+  "owner_min": 34,
+  "owner_median": 83.0,
+  "owner_max": 241,
+  "redirector_min": 472,
+  "redirector_median": 21173.0,
+  "redirector_max": 199153,
+  "ratio_measured": 347.2,
+  "ratio_expected": 341.3
+ },
+ {
+  "puzzle_bits": 6,
+  "runs": 30,
+  "stage_expected": 64,
+  "stage_mean_tries": [
+   50.2,
+   64.0,
+   47.9
+  ],
+  "owner_min": 37,
+  "owner_median": 159.0,
+  "owner_max": 464,
+  "redirector_min": 858,
+  "redirector_median": 148700.0,
+  "redirector_max": 1725923,
+  "ratio_measured": 1583.9,
+  "ratio_expected": 1365.3
+ }
+]

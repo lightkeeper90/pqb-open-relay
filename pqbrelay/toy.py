@@ -117,27 +117,61 @@ def redirect(commitments, witness, new_dest: bytes, bits: int, max_tries: int) -
     return None, max_tries
 
 
-def measure(bits_list=(3, 4, 5, 6), runs: int = 30) -> list:
-    """Average tries for the owner and for a redirector at each puzzle size."""
-    rows = []
-    for bits in bits_list:
-        owner_total, thief_total, thief_done = 0, 0, 0
+_RUNS = {}
+
+
+def _run(bits: int, runs: int) -> list:
+    """Every run at one puzzle size: the owner's tries per stage and the redirector's tries. Kept, so the
+    summary and the detail are two views of the same runs."""
+    if (bits, runs) not in _RUNS:
+        out = []
         cap = 40 * (1 << (3 * bits))
         for r in range(runs):
             rng = Stream(f"toy-{bits}-{r}")
             secrets, commitments = keygen(f"wallet-{bits}-{r}".encode())
             w, tries = spend(secrets, f"owner-{bits}-{r}".encode(), 12987, 4743, bits, rng)
             assert verify(commitments, w, bits)
-            owner_total += sum(tries)
             forged, used = redirect(commitments, w, f"thief-{bits}-{r}".encode(), bits, cap)
-            thief_total += used
-            thief_done += forged is not None
+            out.append({"owner": list(tries), "thief": used, "thief_done": forged is not None})
+        _RUNS[(bits, runs)] = out
+    return _RUNS[(bits, runs)]
+
+
+def measure(bits_list=(3, 4, 5, 6), runs: int = 30) -> list:
+    """Average tries for the owner and for a redirector at each puzzle size."""
+    rows = []
+    for bits in bits_list:
+        data = _run(bits, runs)
         rows.append({
             "puzzle_bits": bits, "runs": runs,
-            "owner_mean_tries": round(owner_total / runs, 1),
+            "owner_mean_tries": round(sum(sum(d["owner"]) for d in data) / runs, 1),
             "owner_expected": 3 * (1 << bits),
-            "redirector_mean_tries": round(thief_total / runs, 1),
+            "redirector_mean_tries": round(sum(d["thief"] for d in data) / runs, 1),
             "redirector_expected": 1 << (3 * bits),
-            "redirector_successes": thief_done,
+            "redirector_successes": sum(d["thief_done"] for d in data),
+        })
+    return rows
+
+
+def _median(vals: list) -> float:
+    v = sorted(vals)
+    m = len(v) // 2
+    return v[m] if len(v) % 2 else (v[m - 1] + v[m]) / 2
+
+
+def measure_detail(bits_list=(3, 4, 5, 6), runs: int = 30) -> list:
+    """The same runs, opened up: tries per stage, and the least, middle and most tries seen."""
+    rows = []
+    for bits in bits_list:
+        data = _run(bits, runs)
+        owner = [sum(d["owner"]) for d in data]
+        thief = [d["thief"] for d in data]
+        rows.append({
+            "puzzle_bits": bits, "runs": runs, "stage_expected": 1 << bits,
+            "stage_mean_tries": [round(sum(d["owner"][k] for d in data) / runs, 1) for k in range(3)],
+            "owner_min": min(owner), "owner_median": _median(owner), "owner_max": max(owner),
+            "redirector_min": min(thief), "redirector_median": _median(thief), "redirector_max": max(thief),
+            "ratio_measured": round(sum(thief) / sum(owner), 1),
+            "ratio_expected": round((1 << (3 * bits)) / (3 * (1 << bits)), 1),
         })
     return rows
