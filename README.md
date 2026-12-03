@@ -57,16 +57,16 @@ flowchart LR
 
 Nodes that do not opt in are untouched. No consensus rule changes.
 
-How a node would decide (the last two boxes are proposed, not built):
+How a node would decide. The shape rules are one input, one output, 62 push-only unlock items and a fee rate of at least 1 sat/vB. The last two boxes are proposed, not built:
 
 ```mermaid
-flowchart TD
-    T["Transaction arrives"] --> Q{"Is the script the PQB template,<br/>byte for byte?"}
-    Q -->|no| N["Normal policy, unchanged"]
-    Q -->|yes| R{"One input, one output,<br/>62 push-only unlock items,<br/>fee rate fine?"}
+flowchart LR
+    T["Transaction<br/>arrives"] --> Q{"PQB template,<br/>byte for byte?"}
+    Q -->|no| N["Normal policy,<br/>unchanged"]
+    Q -->|yes| R{"Shape and<br/>fee rules pass?"}
     R -->|no| X["Refused"]
-    R -->|yes| V["Run the script with exactly<br/>4 relay flags relaxed"]
-    V --> A["Accept and mine.<br/>Stage 2: relay to opted-in peers"]
+    R -->|yes| V["Run the script,<br/>4 relay flags relaxed"]
+    V --> A["Accept and mine.<br/>Stage 2: relay to<br/>opted-in peers"]
     classDef hot fill:#f7931a,stroke:#0b0b0b,color:#0b0b0b
     class Q,R hot
 ```
