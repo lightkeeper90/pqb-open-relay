@@ -20,6 +20,8 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 #top{position:sticky;top:0;z-index:30;height:var(--top);display:flex;align-items:center;gap:18px;padding:0 max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left));
   background:var(--bar);color:var(--barink);border-bottom:1px solid var(--barline)}
 .mark{font:italic 600 24px/1 var(--serif);text-decoration:none;white-space:nowrap;letter-spacing:.01em}
+.mark{display:inline-flex;align-items:center}
+.mark .lg{width:26px;height:26px;margin:0 9px 0 0;flex:none}
 .mark i{color:var(--acc)}
 .mark .eq{font-style:normal;font-weight:400;margin:0 0 0 .3em}
 #nav{display:flex;gap:2px;min-width:0}

@@ -1,7 +1,7 @@
 ```
 Title:    Template-scoped acceptance and relay of PQB transactions
 Layer:    Node policy (no consensus change)
-Status:   Draft. Not submitted anywhere. No node patch exists.
+Status:   Draft. Not submitted anywhere.
 Created:  2026-12-03
 License:  MIT
 Requires: nothing new in consensus
@@ -185,7 +185,6 @@ Nodes that do not set either option behave exactly as today. Blocks containing P
 | Rule S6 (running the script with four flags removed) | Not built. This repository contains no script interpreter. |
 | Relay reach model | Working, a model only |
 | Toy lock and spend at small sizes | Working, a teaching model only |
-| Node patch | Does not exist. `docs/core-patch-sketch.md` says where one would go. |
 
 ## 10. Open questions
 

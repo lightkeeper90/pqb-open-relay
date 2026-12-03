@@ -3,7 +3,7 @@
 // Writes qa/out/<view>-<d|p>.png and fails on console errors or sideways overflow.
 const { chromium } = require('playwright');
 const BASE = process.env.BASE || 'http://localhost:5820/';
-const VIEWS = (process.argv[2] || 'home,tx,models,limits,verify').split(',');
+const VIEWS = (process.argv[2] || 'home,tx,models,verify').split(',');
 const SIZES = [['d', 1280, 800], ['p', 430, 932]];
 (async () => {
   const browser = await chromium.launch({ headless: true });

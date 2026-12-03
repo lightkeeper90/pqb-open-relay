@@ -95,7 +95,7 @@ def main():
         # the four relay policy flags a spend fails: PQB whitepaper, section 8.1 and table 8
         "cited": {"flags": ["STRICTENC", "CLEANSTACK", "NULLFAIL", "CONST_SCRIPTCODE"]},
         "toy": result("toy"), "netsim": result("netsim"), "slots": result("netsim_slots"),
-        "proposal": read("PROPOSAL.md"), "limits": read("LIMITS.md"),
+        "proposal": read("PROPOSAL.md"),
     }
     os.makedirs(os.path.join(ROOT, "site", "data"), exist_ok=True)
     with open(os.path.join(ROOT, "site", "data", "data.js"), "w", encoding="utf-8", newline="\n") as f:

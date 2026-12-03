@@ -29,7 +29,6 @@
       `<b>RESULT: ${s.passes ? 'inside the template rule' : 'REJECTED by the template rule'}</b>`].join('\n');
     page.className = 'home';
     page.innerHTML = `
-    <div class="strip"><span class="tag">DRAFT</span><span class="txt">A concept. No node patch exists and nothing here was run on the Bitcoin network.</span></div>
     <div class="plate"><div class="figs">
       ${fig('toy', 1, '#/models')}${fig('reach', 2, '#/models')}${fig('slots', 3, '#/models')}
       ${fig('bytes', 4, '#/tx')}${fig('opcodes', 5, '#/tx')}${fig('unlock', 6, '#/tx')}
@@ -83,7 +82,7 @@
       <dt>Proposed</dt><dd>A suggestion. Not built into any node, not tested on any network.</dd>
     </dl>
     ${sec('Paper')}
-    <div class="paperbar"><span class="caps">PQB Open Relay · v${esc(D.version)}</span><span><a class="chip" href="#/verify">verify</a> <a class="chip dim" href="#/limits">limits</a> <a class="chip dim" href="https://github.com/lightkeeper90/pqb-open-relay" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span></div>
+    <div class="paperbar"><span class="caps">PQB Open Relay · v${esc(D.version)}</span><span><a class="chip" href="#/verify">verify</a> <a class="chip dim" href="https://github.com/lightkeeper90/pqb-open-relay" target="_blank" rel="noopener noreferrer">GitHub ↗</a></span></div>
     <div class="paper" id="paper"></div>`;
     $('#paper').appendChild(md(D.proposal));
   }
@@ -145,12 +144,6 @@
     <p class="fine">Left out: latency, hash power, churn, and real peer-selection behaviour. It answers one question, whether a path exists, and it is why the proposal reserves peer slots.</p>`;
   }
 
-  function limits() {
-    page.className = '';
-    page.innerHTML = `<div class="paperbar"><span class="caps">Limits</span><span><a class="chip dim" href="#/">home</a></span></div><div class="paper" id="lim"></div>`;
-    $('#lim').appendChild(md(D.limits));
-  }
-
   function verify() {
     const t = D.status;
     page.className = '';
@@ -175,7 +168,7 @@ python -m pqbrelay toy</pre>
   }
 
   // ---------- routing, chrome ----------
-  const ROUTES = { '': home, tx, models, limits, verify };
+  const ROUTES = { '': home, tx, models, verify };
   function route() {
     const r = location.hash.replace(/^#\/?/, '').split('/')[0];
     (ROUTES[r] || home)();
